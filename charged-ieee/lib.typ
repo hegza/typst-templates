@@ -150,12 +150,17 @@
       }
       it.body
     } else [
+      #let is-theorem = it.body in ([Theorem], [Lemma])
       // Third level headings are run-ins too, but different.
-      #if it.level == 3 {
+      #if it.level == 3 and not is-theorem {
         numbering("a)", deepest)
         [ ]
       }
-      _#(it.body):_
+      #if is-theorem [
+        *#(it.body).*
+      ] else [
+        _#(it.body):_
+      ]
     ]
   }
 
