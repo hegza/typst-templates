@@ -158,6 +158,8 @@
       }
       #if is-theorem [
         *#(it.body).*
+      ] else if it.level == 4 [
+        _#(it.body)._
       ] else [
         _#(it.body):_
       ]
